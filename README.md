@@ -65,6 +65,15 @@ printf 'Modular Frame\n300\n\nligne.html\n' | uv run satisfactory build
 # Output: Wrote ligne.html
 ```
 
+### `catalog`
+
+Generate a standalone HTML page listing every available craft as a card (machine, inputs → outputs, rates). Pure HTML/CSS — no internet needed.
+
+```bash
+uv run satisfactory catalog --out crafts.html
+# Output: Wrote crafts.html (N crafts)
+```
+
 ## Data Files
 
 All data is stored as JSON in the `data/` directory:

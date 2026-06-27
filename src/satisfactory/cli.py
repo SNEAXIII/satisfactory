@@ -4,6 +4,7 @@ from pathlib import Path
 
 from cyclopts import App
 
+from satisfactory.catalog import write_catalog
 from satisfactory.clihelp import add_unique, resolve_ref
 from satisfactory.models import Craft, CraftItem, Machine, Resource, Store
 from satisfactory.render import write_html
@@ -52,6 +53,14 @@ def add_machine(name: str) -> None:
     store.machines.append(Machine(name))
     store.save()
     print(f"Added machine {name!r}.")
+
+
+@app.command(name="catalog")
+def catalog(out: str = "crafts.html") -> None:
+    """Generate an HTML page listing all available crafts."""
+    store = _store()
+    write_catalog(store, Path(out))
+    print(f"Wrote {out} ({len(store.crafts)} crafts)")
 
 
 @app.command(name="list")
