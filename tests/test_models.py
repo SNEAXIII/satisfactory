@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import pytest
+
 from satisfactory.models import Craft, CraftItem, Machine, Resource, Store
 
 
@@ -22,6 +24,12 @@ def test_output_rate():
     craft = Craft("X", "M", [], [CraftItem("A", 12.0), CraftItem("B", 3.0)])
     assert craft.output_rate("A") == 12.0
     assert craft.output_rate("B") == 3.0
+
+
+def test_output_rate_missing_raises():
+    craft = Craft("X", "M", [], [CraftItem("A", 12.0)])
+    with pytest.raises(KeyError):
+        craft.output_rate("B")
 
 
 def test_save_then_load_roundtrip(tmp_path):
