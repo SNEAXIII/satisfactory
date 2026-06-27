@@ -5,7 +5,7 @@ from pathlib import Path
 from cyclopts import App
 
 from satisfactory.catalog import write_catalog
-from satisfactory.clihelp import add_unique, resolve_ref
+from satisfactory.clihelp import add_unique, confirm_craft, resolve_ref
 from satisfactory.models import Craft, CraftItem, Machine, Resource, Store
 from satisfactory.render import write_html
 from satisfactory.solver import Solution, Target, solve
@@ -147,13 +147,13 @@ def build() -> None:
         craft_name = input("Target craft: ").strip()
         if not craft_name:
             break
-        res = resolve_ref(craft_name, store.craft_names())
-        if not res.ok:
-            print(f"Unknown craft. Closest: {res.suggestions}")
+        resolved = confirm_craft(craft_name, store.craft_names(), input)
+        if resolved is None:
+            print(f"No matching craft for {craft_name!r}. Try again.")
             continue
         pct_raw = input("Percent [100]: ").strip()
         pct = float(pct_raw) if pct_raw else 100.0
-        targets.append(Target(res.name, pct))
+        targets.append(Target(resolved, pct))
     if not targets:
         print("No targets. Aborted.")
         return
