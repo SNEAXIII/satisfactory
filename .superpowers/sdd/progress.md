@@ -9,3 +9,4 @@ Task 3: complete (commits be4354a..0a21802, review clean)
 Task 4: complete (commits a165617..c16def2, review: fixed multi-output binding bug)
   MINOR (defer to final): no negative-pct test; no pct=0 via solve() test; cycle test leaves store.resources empty; multi-output input rates over-counted (warned, not fixed) - v1 data is single-output
 Task 5: complete (commits 8fbeeff..1ad490a, review clean; template tracked)
+Task 6: complete (commits 1733570..f0dc60e, review clean)
