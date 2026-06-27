@@ -96,3 +96,27 @@ def test_cycle_warns_and_stops():
     ]
     sol = solve(store, [Target("A", 100.0)], first)
     assert any("cycle" in w.lower() for w in sol.warnings)
+
+
+def test_multi_output_uses_binding_output():
+    store = Store("unused")
+    store.machines = [Machine("Refinery"), Machine("Assembler")]
+    store.crafts = [
+        Craft("Plastic", "Refinery",
+              [CraftItem("Crude", 30.0)],
+              [CraftItem("Plastic", 20.0), CraftItem("Rubber", 10.0)]),
+        Craft("PlasticUser", "Assembler",
+              [CraftItem("Plastic", 10.0)], [CraftItem("Widget", 1.0)]),
+        Craft("RubberUser", "Assembler",
+              [CraftItem("Rubber", 40.0)], [CraftItem("Tire", 1.0)]),
+    ]
+    sol = solve(
+        store,
+        [Target("PlasticUser", 100.0), Target("RubberUser", 100.0)],
+        first,
+    )
+    plastic = next(n for n in sol.nodes if n.id == "Plastic")
+    # Rubber demand 40 / base 10 = factor 4 (binding); Plastic 10 / 20 = 0.5.
+    assert plastic.machines == 2
+    assert math.isclose(plastic.pct, 400.0)
+    assert any("multiple demanded outputs" in w.lower() for w in sol.warnings)

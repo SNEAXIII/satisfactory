@@ -104,27 +104,41 @@ def solve(store: Store, targets: list[Target], chooser: Chooser) -> Solution:
     nodes: list[SolNode] = []
     seen_ids: set[str] = set()
 
-    # Target crafts and chosen crafts.
-    craft_by_primary: dict[str, Craft] = {}
+    # Build craft nodes: one per participating craft, machine count driven by
+    # the "binding" output (the demanded output requiring the most machines).
+    participating: list[Craft] = []
     for target in targets:
-        craft = _find_craft(store, target.craft)
-        craft_by_primary[craft.outputs[0].resource] = craft
-    craft_by_primary.update(chosen)
+        participating.append(_find_craft(store, target.craft))
+    participating.extend(chosen.values())
 
-    for resource, craft in craft_by_primary.items():
+    for craft in participating:
         if craft.name in seen_ids:
             continue
-        base = craft.output_rate(resource)
-        factor = demand[resource] / base if base else 0.0
+        demanded = [
+            o for o in craft.outputs if demand.get(o.resource, 0.0) > 0 and o.rate > 0
+        ]
+        if demanded:
+            driver = max(demanded, key=lambda o: demand[o.resource] / o.rate)
+            factor = demand[driver.resource] / driver.rate
+            primary = driver.resource
+        else:
+            primary = craft.outputs[0].resource
+            factor = 0.0
+        if len(demanded) > 1:
+            warnings.append(
+                f"Craft {craft.name!r} has multiple demanded outputs "
+                f"({', '.join(o.resource for o in demanded)}); machine count uses "
+                f"binding output {primary!r}, input rates may be overestimated"
+            )
         pct = factor * 100.0
         machines, clock = pct_to_machines_clock(pct)
         nodes.append(
             SolNode(
                 id=craft.name,
-                resource=resource,
+                resource=primary,
                 craft=craft.name,
                 machine=craft.machine,
-                rate=demand[resource],
+                rate=demand[primary],
                 pct=pct,
                 machines=machines,
                 clock=clock,
