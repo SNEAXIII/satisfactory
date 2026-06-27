@@ -12,3 +12,4 @@ Task 5: complete (commits 8fbeeff..1ad490a, review clean; template tracked)
 Task 6: complete (commits 1733570..f0dc60e, review clean)
 Task 7: complete (commits 03ed10d..a953889, review clean; CLI entry verified)
   MINOR (defer to final): cli.py read_items - declined resource skipped with no feedback message
+Task 8: complete (commits c7a834b..09a3d75, review clean; e2e verified, 27 tests green)
