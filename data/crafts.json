@@ -138,5 +138,101 @@
         "rate": 50.0
       }
     ]
+  },
+  {
+    "name": "Iron Alloy Ingot",
+    "machine": "Foundry",
+    "inputs": [
+      {
+        "resource": "Iron Ore",
+        "rate": 40.0
+      },
+      {
+        "resource": "Copper Ore",
+        "rate": 10.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Iron Ingot",
+        "rate": 75.0
+      }
+    ]
+  },
+  {
+    "name": "Steel Ingot",
+    "machine": "Foundry",
+    "inputs": [
+      {
+        "resource": "Iron Ore",
+        "rate": 45.0
+      },
+      {
+        "resource": "Coal",
+        "rate": 45.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Steel Ingot",
+        "rate": 45.0
+      }
+    ]
+  },
+  {
+    "name": "Steel Cast Plate",
+    "machine": "Foundry",
+    "inputs": [
+      {
+        "resource": "Iron Ingot",
+        "rate": 15.0
+      },
+      {
+        "resource": "Steel Ingot",
+        "rate": 15.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Iron Plate",
+        "rate": 45.0
+      }
+    ]
+  },
+  {
+    "name": "Steel Screw",
+    "machine": "Constructor",
+    "inputs": [
+      {
+        "resource": "Steel Beam",
+        "rate": 5.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Screw",
+        "rate": 260.0
+      }
+    ]
+  },
+  {
+    "name": "Molded Beam",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "resource": "Steel Ingot",
+        "rate": 120.0
+      },
+      {
+        "resource": "Concrete",
+        "rate": 80.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Steel Beam",
+        "rate": 45.0
+      }
+    ]
   }
 ]

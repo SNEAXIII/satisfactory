@@ -34,5 +34,17 @@
   },
   {
     "name": "Concrete"
+  },
+  {
+    "name": "Iron Ore"
+  },
+  {
+    "name": "Copper Ore"
+  },
+  {
+    "name": "Coal"
+  },
+  {
+    "name": "Steel Beam"
   }
 ]
