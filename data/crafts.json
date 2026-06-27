@@ -102,5 +102,41 @@
         "rate": 2.0
       }
     ]
+  },
+  {
+    "name": "Silica",
+    "machine": "Constructor",
+    "inputs": [
+      {
+        "resource": "Raw Quartz",
+        "rate": 22.5
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Silica",
+        "rate": 37.5
+      }
+    ]
+  },
+  {
+    "name": "Concrete",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "resource": "Silica",
+        "rate": 15.0
+      },
+      {
+        "resource": "Limestone",
+        "rate": 60.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Concrete",
+        "rate": 50.0
+      }
+    ]
   }
 ]

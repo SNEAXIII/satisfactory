@@ -24,6 +24,9 @@ def test_elements_structure():
     assert craft["data"]["kind"] == "craft"
     assert "Constructor" in craft["data"]["detail"]
     assert "100%" in craft["data"]["detail"]
+    # The card text combines label + detail so the template can use a plain
+    # 'data(text)' mapper (a function mapper would crash Cytoscape at init).
+    assert craft["data"]["text"] == "Iron Plate\n" + craft["data"]["detail"]
     raw = next(n for n in els["nodes"] if n["data"]["id"] == "raw:Iron Ingot")
     assert raw["data"]["kind"] == "raw"
     assert "raw" in raw["data"]["detail"]
@@ -49,3 +52,13 @@ def test_write_html(tmp_path):
     write_html(sample(), out)
     assert out.exists()
     assert "Iron Plate" in out.read_text(encoding="utf-8")
+
+
+def test_template_uses_plain_label_mapper():
+    """Guard the Cytoscape blank-page bug: node label must be a plain getter,
+    not a function mapper (which Cytoscape invokes with the element, not a
+    getter, throwing at init and rendering nothing)."""
+    html = render_html(sample())
+    assert "data(text)" in html
+    assert "=> data(" not in html
+    assert "=>data(" not in html

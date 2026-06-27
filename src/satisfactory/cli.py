@@ -18,6 +18,16 @@ def _store() -> Store:
     return Store.load(DATA_DIR)
 
 
+def _read_float(prompt: str) -> float:
+    """Prompt for a number, re-asking on invalid input instead of crashing."""
+    while True:
+        raw = input(prompt).strip()
+        try:
+            return float(raw)
+        except ValueError:
+            print(f"  {raw!r} is not a number, try again.")
+
+
 @app.command(name="add-resource")
 def add_resource(name: str) -> None:
     """Add a resource (element)."""
@@ -86,10 +96,11 @@ def add_craft() -> None:
                 break
             resolved = _resolve_or_create("resource", res_name, store.resource_names())
             if resolved is None:
+                print(f"  Skipped {res_name!r}.")
                 continue
             if resolved not in store.resource_names():
                 store.resources.append(Resource(resolved))
-            rate = float(input(f"  {resolved} rate/min @100%: ").strip())
+            rate = _read_float(f"  {resolved} rate/min @100%: ")
             items.append(CraftItem(resolved, rate))
         return items
 

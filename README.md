@@ -85,6 +85,16 @@ Satisfactory machines can be overclocked up to **250%**. This tool enforces that
 
 The detail line on each craft node in the HTML reads: `N× Machine @clock%`
 
+## Known Limitation: Multi-Output Recipes
+
+The solver is exact for **single-output recipes** (every recipe shipped in the
+seed data). For a recipe with **multiple outputs that are each independently
+consumed** (e.g. a refinery byproduct), the machine count is correctly driven by
+the output requiring the most machines, but the **input/raw demand upstream is
+over-counted** (summed across outputs). When this happens the build prints a
+`WARN: Craft '...' has multiple demanded outputs ...` message — treat the
+upstream numbers for that craft as an upper bound, not exact.
+
 ## Viewing the HTML Output
 
 Open the generated file in any modern browser:

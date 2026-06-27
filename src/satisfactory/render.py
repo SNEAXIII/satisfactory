@@ -26,17 +26,23 @@ def _detail(node: SolNode) -> str:
 
 
 def solution_to_elements(sol: Solution) -> dict:
-    nodes = [
-        {
-            "data": {
-                "id": n.id,
-                "label": n.resource,
-                "kind": "raw" if n.craft is None else "craft",
-                "detail": _detail(n),
+    nodes = []
+    for n in sol.nodes:
+        detail = _detail(n)
+        nodes.append(
+            {
+                "data": {
+                    "id": n.id,
+                    "label": n.resource,
+                    "kind": "raw" if n.craft is None else "craft",
+                    "detail": detail,
+                    # Full card text precomputed so the template can use a plain
+                    # 'data(text)' mapper instead of a function mapper (which
+                    # Cytoscape invokes with the element, not a getter).
+                    "text": f"{n.resource}\n{detail}",
+                }
             }
-        }
-        for n in sol.nodes
-    ]
+        )
     edges = [
         {
             "data": {

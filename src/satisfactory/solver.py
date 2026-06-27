@@ -93,6 +93,8 @@ def solve(store: Store, targets: list[Target], chooser: Chooser) -> Solution:
     # Seed demand from targets.
     for target in targets:
         craft = _find_craft(store, target.craft)
+        if not craft.outputs:
+            raise ValueError(f"Craft {craft.name!r} has no outputs; cannot be a target")
         factor = target.pct / 100.0
         for out in craft.outputs:
             demand[out.resource] += out.rate * factor
