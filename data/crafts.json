@@ -1,0 +1,106 @@
+[
+  {
+    "name": "Iron Plate",
+    "machine": "Constructor",
+    "inputs": [
+      {
+        "resource": "Iron Ingot",
+        "rate": 30.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Iron Plate",
+        "rate": 20.0
+      }
+    ]
+  },
+  {
+    "name": "Iron Rod",
+    "machine": "Constructor",
+    "inputs": [
+      {
+        "resource": "Iron Ingot",
+        "rate": 15.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Iron Rod",
+        "rate": 15.0
+      }
+    ]
+  },
+  {
+    "name": "Screw",
+    "machine": "Constructor",
+    "inputs": [
+      {
+        "resource": "Iron Rod",
+        "rate": 10.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Screw",
+        "rate": 40.0
+      }
+    ]
+  },
+  {
+    "name": "Reinforced Iron Plate",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "resource": "Iron Plate",
+        "rate": 30.0
+      },
+      {
+        "resource": "Screw",
+        "rate": 60.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Reinforced Iron Plate",
+        "rate": 5.0
+      }
+    ]
+  },
+  {
+    "name": "Steel Pipe",
+    "machine": "Constructor",
+    "inputs": [
+      {
+        "resource": "Steel Ingot",
+        "rate": 30.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Steel Pipe",
+        "rate": 20.0
+      }
+    ]
+  },
+  {
+    "name": "Modular Frame",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "resource": "Reinforced Iron Plate",
+        "rate": 3.0
+      },
+      {
+        "resource": "Iron Rod",
+        "rate": 12.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Modular Frame",
+        "rate": 2.0
+      }
+    ]
+  }
+]
