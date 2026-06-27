@@ -1,0 +1,606 @@
+[
+  {
+    "name": "Iron Plate",
+    "machine": "Foundry",
+    "inputs": [
+      {
+        "resource": "Iron Ingot",
+        "rate": 15.0
+      },
+      {
+        "resource": "Steel Ingot",
+        "rate": 15.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Iron Plate",
+        "rate": 45.0
+      }
+    ]
+  },
+  {
+    "name": "Steel Ingot",
+    "machine": "Foundry",
+    "inputs": [
+      {
+        "resource": "Iron Ore",
+        "rate": 75.0
+      },
+      {
+        "resource": "Petroleum Coke",
+        "rate": 75.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Steel Ingot",
+        "rate": 100.0
+      }
+    ]
+  },
+  {
+    "name": "Aluminium Ingot",
+    "machine": "Foundry",
+    "inputs": [
+      {
+        "resource": "Aluminium Scrap",
+        "rate": 90.0
+      },
+      {
+        "resource": "Silica",
+        "rate": 75.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Aluminium Ingot",
+        "rate": 60.0
+      }
+    ]
+  },
+  {
+    "name": "Aluminium Scrap",
+    "machine": "Refinery",
+    "inputs": [
+      {
+        "resource": "Alumina Solution",
+        "rate": 240.0
+      },
+      {
+        "resource": "Coal",
+        "rate": 120.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Aluminium Scrap",
+        "rate": 360.0
+      },
+      {
+        "resource": "Water",
+        "rate": 120.0
+      }
+    ]
+  },
+  {
+    "name": "Alclad Aluminium Sheet",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "resource": "Aluminium Ingot",
+        "rate": 30.0
+      },
+      {
+        "resource": "Copper Ingot",
+        "rate": 10.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Alclad Aluminium Sheet",
+        "rate": 30.0
+      }
+    ]
+  },
+  {
+    "name": "Concrete",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "resource": "Silica",
+        "rate": 15.0
+      },
+      {
+        "resource": "Limestone",
+        "rate": 60.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Concrete",
+        "rate": 50.0
+      }
+    ]
+  },
+  {
+    "name": "Silica",
+    "machine": "Constructor",
+    "inputs": [
+      {
+        "resource": "Raw Quartz",
+        "rate": 22.5
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Silica",
+        "rate": 37.5
+      }
+    ]
+  },
+  {
+    "name": "Reinforced Iron Plate",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "resource": "Iron Plate",
+        "rate": 90.0
+      },
+      {
+        "resource": "Screw",
+        "rate": 250.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Reinforced Iron Plate",
+        "rate": 15.0
+      }
+    ]
+  },
+  {
+    "name": "Screw",
+    "machine": "Constructor",
+    "inputs": [
+      {
+        "resource": "Steel Beam",
+        "rate": 5.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Screw",
+        "rate": 260.0
+      }
+    ]
+  },
+  {
+    "name": "Steel Beam",
+    "machine": "Foundry",
+    "inputs": [
+      {
+        "resource": "Steel Ingot",
+        "rate": 120.0
+      },
+      {
+        "resource": "Concrete",
+        "rate": 80.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Steel Beam",
+        "rate": 45.0
+      }
+    ]
+  },
+  {
+    "name": "Heavy Modular Frame",
+    "machine": "Manufacturer",
+    "inputs": [
+      {
+        "resource": "Modular Frame",
+        "rate": 7.5
+      },
+      {
+        "resource": "Encased Industrial Beam",
+        "rate": 9.375
+      },
+      {
+        "resource": "Steel Pipe",
+        "rate": 33.75
+      },
+      {
+        "resource": "Concrete",
+        "rate": 20.625
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Heavy Modular Frame",
+        "rate": 2.812
+      }
+    ]
+  },
+  {
+    "name": "Modular Frame",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "resource": "Reinforced Iron Plate",
+        "rate": 7.5
+      },
+      {
+        "resource": "Screw",
+        "rate": 140.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Modular Frame",
+        "rate": 5.0
+      }
+    ]
+  },
+  {
+    "name": "Encased Industrial Beam",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "resource": "Steel Beam",
+        "rate": 18.0
+      },
+      {
+        "resource": "Concrete",
+        "rate": 36.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Encased Industrial Beam",
+        "rate": 6.0
+      }
+    ]
+  },
+  {
+    "name": "Steel Pipe",
+    "machine": "Constructor",
+    "inputs": [
+      {
+        "resource": "Steel Ingot",
+        "rate": 30.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Steel Pipe",
+        "rate": 20.0
+      }
+    ]
+  },
+  {
+    "name": "Iron Ingot",
+    "machine": "Foundry",
+    "inputs": [
+      {
+        "resource": "Iron Ore",
+        "rate": 40.0
+      },
+      {
+        "resource": "Copper Ore",
+        "rate": 10.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Iron Ingot",
+        "rate": 75.0
+      }
+    ]
+  },
+  {
+    "name": "Petroleum Coke",
+    "machine": "Refinery",
+    "inputs": [
+      {
+        "resource": "Heavy Oil Residue",
+        "rate": 40.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Petroleum Coke",
+        "rate": 120.0
+      }
+    ]
+  },
+  {
+    "name": "Heavy Oil Residue",
+    "machine": "Refinery",
+    "inputs": [
+      {
+        "resource": "Crude Oil",
+        "rate": 30.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Heavy Oil Residue",
+        "rate": 40.0
+      },
+      {
+        "resource": "Polymer Resin",
+        "rate": 20.0
+      }
+    ]
+  },
+  {
+    "name": "Circuit Board",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "resource": "Copper Sheet",
+        "rate": 27.5
+      },
+      {
+        "resource": "Silica",
+        "rate": 27.5
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Circuit Board",
+        "rate": 12.5
+      }
+    ]
+  },
+  {
+    "name": "Fused Modular Frame",
+    "machine": "Blender",
+    "inputs": [
+      {
+        "resource": "Heavy Modular Frame",
+        "rate": 1.5
+      },
+      {
+        "resource": "Aluminium Casing",
+        "rate": 75.0
+      },
+      {
+        "resource": "Nitrogen Gas",
+        "rate": 37.5
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Fused Modular Frame",
+        "rate": 1.5
+      }
+    ]
+  },
+  {
+    "name": "Aluminium Casing",
+    "machine": "Constructor",
+    "inputs": [
+      {
+        "resource": "Aluminium Ingot",
+        "rate": 90.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Aluminium Casing",
+        "rate": 60.0
+      }
+    ]
+  },
+  {
+    "name": "Radio Control Unit",
+    "machine": "Manufacturer",
+    "inputs": [
+      {
+        "resource": "Aluminium Casing",
+        "rate": 40.0
+      },
+      {
+        "resource": "Crystal Oscillator",
+        "rate": 1.25
+      },
+      {
+        "resource": "Computer",
+        "rate": 2.5
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Radio Control Unit",
+        "rate": 2.5
+      }
+    ]
+  },
+  {
+    "name": "Steel Rotor",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "resource": "Steel Pipe",
+        "rate": 10.0
+      },
+      {
+        "resource": "Wire",
+        "rate": 30.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Rotor",
+        "rate": 5.0
+      }
+    ]
+  },
+  {
+    "name": "Caterium Wire",
+    "machine": "Constructor",
+    "inputs": [
+      {
+        "resource": "Caterium Ingot",
+        "rate": 15.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Wire",
+        "rate": 120.0
+      }
+    ]
+  },
+  {
+    "name": "Caterium Ingot",
+    "machine": "Smelter",
+    "inputs": [
+      {
+        "resource": "Caterium Ore",
+        "rate": 45.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Caterium Ingot",
+        "rate": 15.0
+      }
+    ]
+  },
+  {
+    "name": "Quartz Crystal",
+    "machine": "Constructor",
+    "inputs": [
+      {
+        "resource": "Raw Quartz",
+        "rate": 37.5
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Quartz Crystal",
+        "rate": 22.5
+      }
+    ]
+  },
+  {
+    "name": "Crystal Oscillator",
+    "machine": "Manufacturer",
+    "inputs": [
+      {
+        "resource": "Quartz Crystal",
+        "rate": 18.75
+      },
+      {
+        "resource": "Rubber",
+        "rate": 13.125
+      },
+      {
+        "resource": "AI Limiter",
+        "rate": 1.875
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Crystal Oscillator",
+        "rate": 1.875
+      }
+    ]
+  },
+  {
+    "name": "AI Limiter",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "resource": "Copper Sheet",
+        "rate": 25.0
+      },
+      {
+        "resource": "Quickwire",
+        "rate": 100.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "AI Limiter",
+        "rate": 5.0
+      }
+    ]
+  },
+  {
+    "name": "Computer",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "resource": "Circuit Board",
+        "rate": 5.0
+      },
+      {
+        "resource": "Crystal Oscillator",
+        "rate": 1.667
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Computer",
+        "rate": 3.333
+      }
+    ]
+  },
+  {
+    "name": "Copper Sheet",
+    "machine": "Constructor",
+    "inputs": [
+      {
+        "resource": "Copper Ingot",
+        "rate": 20.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Copper Sheet",
+        "rate": 10.0
+      }
+    ]
+  },
+  {
+    "name": "Copper Ingot",
+    "machine": "Foundry",
+    "inputs": [
+      {
+        "resource": "Copper Ore",
+        "rate": 50.0
+      },
+      {
+        "resource": "Iron Ore",
+        "rate": 50.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Copper Ingot",
+        "rate": 100.0
+      }
+    ]
+  },
+  {
+    "name": "Quickwire",
+    "machine": "Constructor",
+    "inputs": [
+      {
+        "resource": "Caterium Ingot",
+        "rate": 12.0
+      }
+    ],
+    "outputs": [
+      {
+        "resource": "Quickwire",
+        "rate": 60.0
+      }
+    ]
+  }
+]
