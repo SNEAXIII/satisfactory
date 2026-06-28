@@ -7,18 +7,61 @@
   html, body { margin: 0; height: 100%; background: #1c1f24; color: #e6e6e6;
     font-family: "Segoe UI", system-ui, sans-serif; }
   #cy { width: 100%; height: 100vh; }
+  #bar { position: fixed; top: 10px; left: 10px; z-index: 10; display: flex;
+    gap: 8px; align-items: center; background: #23272e; border: 1px solid #333a44;
+    border-radius: 8px; padding: 6px 10px; font-size: 12px; color: #9aa6b2; }
+  #bar button { background: #2b2f36; color: #e6e6e6; border: 1px solid #444b55;
+    border-radius: 5px; padding: 4px 9px; cursor: pointer; font-size: 12px; }
+  #bar button:hover { background: #353b44; }
+  #bar label { display: flex; gap: 4px; align-items: center; cursor: pointer; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/elkjs@0.9.3/lib/elk.bundled.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/cytoscape-elk@2.2.0/dist/cytoscape-elk.js"></script>
+<!-- dagre kept as a fallback if the ELK CDN fails to load -->
 <script src="https://cdn.jsdelivr.net/npm/dagre@0.8.5/dist/dagre.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/cytoscape-dagre@2.5.0/cytoscape-dagre.min.js"></script>
 </head>
 <body>
+<div id="bar">
+  <button id="fit">Fit</button>
+  <button id="relayout">Re-layout</button>
+  <label><input type="checkbox" id="labels"> edge rates</label>
+  <span>click a node to highlight its chain · drag to pan · scroll to zoom</span>
+</div>
 <div id="cy"></div>
 <script>
   const ELEMENTS = __ELEMENTS_JSON__;
+
+  // Prefer ELK (layered, orthogonal channel routing); fall back to dagre.
+  let useElk = false;
+  try { if (window.cytoscapeElk) { cytoscape.use(window.cytoscapeElk); useElk = true; } } catch (e) {}
+
+  const elkLayout = {
+    name: 'elk', fit: true, padding: 40,
+    elk: {
+      'algorithm': 'layered',
+      'elk.direction': 'RIGHT',
+      'elk.edgeRouting': 'ORTHOGONAL',
+      'elk.layered.spacing.nodeNodeBetweenLayers': 130,
+      'elk.spacing.nodeNode': 45,
+      'elk.layered.spacing.edgeNodeBetweenLayers': 25,
+      'elk.layered.spacing.edgeEdgeBetweenLayers': 15,
+      'elk.layered.considerModelOrder.strategy': 'NODES_AND_EDGES',
+      'elk.layered.crossingMinimization.semiInteractive': true,
+      'elk.layered.nodePlacement.strategy': 'NETWORK_SIMPLEX'
+    }
+  };
+  const dagreLayout = {
+    name: 'dagre', rankDir: 'LR', ranker: 'network-simplex',
+    nodeSep: 45, edgeSep: 18, rankSep: 170, fit: true, padding: 40
+  };
+  const layoutOpts = () => (useElk ? elkLayout : dagreLayout);
+
   const cy = cytoscape({
     container: document.getElementById('cy'),
     elements: ELEMENTS,
+    wheelSensitivity: 0.25,
     style: [
       { selector: 'node', style: {
           'shape': 'round-rectangle', 'background-color': '#2b2f36',
@@ -29,15 +72,42 @@
           'width': 'label', 'height': 'label', 'text-justification': 'left' } },
       { selector: 'node[kind = "raw"]', style: {
           'background-color': '#3a2f24', 'border-color': '#7a5a36' } },
+      // Smooth curved cables, labels hidden by default to cut clutter.
       { selector: 'edge', style: {
-          'curve-style': 'bezier', 'target-arrow-shape': 'triangle',
-          'line-color': '#5a6573', 'target-arrow-color': '#5a6573',
-          'width': 1.5, 'label': 'data(label)', 'font-size': 9,
-          'color': '#9aa6b2', 'text-background-color': '#1c1f24',
-          'text-background-opacity': 1, 'text-background-padding': 2 } }
+          'curve-style': 'straight',
+          'target-arrow-shape': 'triangle',
+          'line-color': '#4a525d', 'target-arrow-color': '#4a525d',
+          'line-opacity': 0.8, 'width': 1.3, 'arrow-scale': 0.9 } },
+      { selector: 'edge.showlabel', style: {
+          'label': 'data(label)', 'font-size': 9, 'color': '#8a96a2',
+          'text-background-color': '#1c1f24', 'text-background-opacity': 1,
+          'text-background-padding': 2 } },
+      // Dim everything, then highlight the selected chain.
+      { selector: '.dim', style: { 'opacity': 0.1 } },
+      { selector: 'node.hl', style: {
+          'border-color': '#e0a04a', 'border-width': 2, 'opacity': 1 } },
+      { selector: 'edge.hl', style: {
+          'line-color': '#e0a04a', 'target-arrow-color': '#e0a04a',
+          'width': 2.2, 'line-opacity': 1, 'opacity': 1,
+          'label': 'data(label)', 'color': '#f0d9b0' } }
     ],
-    layout: { name: 'dagre', rankDir: 'LR', nodeSep: 30, rankSep: 80 }
+    layout: layoutOpts()
   });
+
+  document.getElementById('fit').onclick = () => cy.fit(null, 40);
+  document.getElementById('relayout').onclick = () => cy.layout(layoutOpts()).run();
+  document.getElementById('labels').onchange = (e) => {
+    cy.edges().toggleClass('showlabel', e.target.checked);
+  };
+
+  // Click a node -> highlight its full upstream+downstream chain, dim the rest.
+  cy.on('tap', 'node', (evt) => {
+    const node = evt.target;
+    const chain = node.predecessors().union(node.successors()).union(node);
+    cy.elements().addClass('dim');
+    chain.removeClass('dim').addClass('hl');
+  });
+  cy.on('tap', (evt) => { if (evt.target === cy) cy.elements().removeClass('dim hl'); });
 </script>
 </body>
 </html>
