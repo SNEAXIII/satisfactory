@@ -26,8 +26,10 @@
 <div id="bar">
   <button id="fit">Fit</button>
   <button id="relayout">Re-layout</button>
+  <button id="save">Save layout</button>
+  <button id="reset">Reset layout</button>
   <label><input type="checkbox" id="labels"> edge rates</label>
-  <span>click a node to highlight its chain · drag to pan · scroll to zoom</span>
+  <span id="status">click a node to highlight its chain · drag to pan · scroll to zoom</span>
 </div>
 <div id="cy"></div>
 <script>
@@ -39,17 +41,27 @@
 
   const elkLayout = {
     name: 'elk', fit: true, padding: 40,
+    // Final crafts (no outgoing edge = sinks) are pinned to the last layer so
+    // every end-product lines up in the same rightmost column.
+    nodeLayoutOptions: (node) => (node.outgoers('edge').empty()
+      ? { 'org.eclipse.elk.layered.layering.layerConstraint': 'LAST' }
+      : undefined),
     elk: {
       'algorithm': 'layered',
       'elk.direction': 'RIGHT',
       'elk.edgeRouting': 'ORTHOGONAL',
-      'elk.layered.spacing.nodeNodeBetweenLayers': 130,
-      'elk.spacing.nodeNode': 45,
+      'elk.layered.spacing.nodeNodeBetweenLayers': 180,
+      'elk.spacing.nodeNode': 55,
       'elk.layered.spacing.edgeNodeBetweenLayers': 25,
       'elk.layered.spacing.edgeEdgeBetweenLayers': 15,
-      'elk.layered.considerModelOrder.strategy': 'NODES_AND_EDGES',
-      'elk.layered.crossingMinimization.semiInteractive': true,
-      'elk.layered.nodePlacement.strategy': 'NETWORK_SIMPLEX'
+      // BRANDES_KOEPF aligns nodes into straight, staggered chains (hand-drawn
+      // look) instead of the compact NETWORK_SIMPLEX placement.
+      'elk.layered.nodePlacement.strategy': 'BRANDES_KOEPF',
+      'elk.layered.nodePlacement.bk.fixedAlignment': 'BALANCED',
+      'elk.layered.crossingMinimization.strategy': 'LAYER_SWEEP',
+      // Promote nodes rightward toward their consumers so short-upstream crafts
+      // (e.g. Quartz Crystal) don't strand in an early layer with a long edge.
+      'elk.layered.layering.nodePromotion.strategy': 'NIKOLOV_PIXEL'
     }
   };
   const dagreLayout = {
@@ -57,6 +69,21 @@
     nodeSep: 45, edgeSep: 18, rankSep: 170, fit: true, padding: 40
   };
   const layoutOpts = () => (useElk ? elkLayout : dagreLayout);
+
+  // Saved hand-positions live in localStorage, keyed per-page so different
+  // production lines don't clobber each other.
+  const SAVE_KEY = 'satisfactory-layout:' + (location.pathname || 'default');
+  function loadSaved() {
+    try { return JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); }
+    catch (e) { return null; }
+  }
+  const saved = loadSaved();
+
+  // If we have saved positions, place nodes there (preset) instead of ELK.
+  const presetLayout = () => ({
+    name: 'preset', fit: true, padding: 40,
+    positions: (n) => saved[n.id()] || undefined
+  });
 
   const cy = cytoscape({
     container: document.getElementById('cy'),
@@ -91,13 +118,36 @@
           'width': 2.2, 'line-opacity': 1, 'opacity': 1,
           'label': 'data(label)', 'color': '#f0d9b0' } }
     ],
-    layout: layoutOpts()
+    layout: saved ? presetLayout() : layoutOpts()
   });
+
+  const statusEl = document.getElementById('status');
+  function flash(msg) {
+    const prev = statusEl.textContent;
+    statusEl.textContent = msg;
+    setTimeout(() => { statusEl.textContent = prev; }, 1800);
+  }
+  if (saved) flash('loaded saved layout');
 
   document.getElementById('fit').onclick = () => cy.fit(null, 40);
   document.getElementById('relayout').onclick = () => cy.layout(layoutOpts()).run();
   document.getElementById('labels').onchange = (e) => {
     cy.edges().toggleClass('showlabel', e.target.checked);
+  };
+
+  // Freeze the current hand-dragged positions into localStorage.
+  document.getElementById('save').onclick = () => {
+    const pos = {};
+    cy.nodes().forEach((n) => { pos[n.id()] = { x: Math.round(n.position().x), y: Math.round(n.position().y) }; });
+    localStorage.setItem(SAVE_KEY, JSON.stringify(pos));
+    flash('layout saved');
+  };
+
+  // Drop saved positions and re-run the automatic layout.
+  document.getElementById('reset').onclick = () => {
+    localStorage.removeItem(SAVE_KEY);
+    cy.layout(layoutOpts()).run();
+    flash('layout reset');
   };
 
   // Click a node -> highlight its full upstream+downstream chain, dim the rest.
