@@ -16,23 +16,28 @@ Add a crafting recipe by driving the project's CLI, NOT by hand-editing
 unknown one prompts to create it. Hand edits skip that and risk duplicates or
 name mismatches.
 
-## First: check for an existing craft
+## First: check for an existing craft — duplicates REQUIRE validation
 
 Before anything else, read `data/crafts.json` (or run `uv run satisfactory list`)
 and look for a craft with the same name as the one being added. The CLI does NOT
 dedupe craft names — it blindly appends — so adding an existing one silently
-creates a duplicate that breaks the solver's recipe lookup.
+creates a duplicate that breaks the solver's recipe lookup. Always check the live
+file, never your memory of it: the data is edited outside the conversation, so a
+craft you "added earlier" may be gone and one you never touched may be present.
 
-If a craft with that name already exists, STOP and warn the user before running
-anything. Tell them it exists and how it compares:
+If a craft with that name already exists, this is a HARD STOP. Do NOT run the
+CLI. Surface it to the user and get an explicit decision before doing anything —
+ask with a question prompt (e.g. AskUserQuestion), don't just proceed on a guess:
 
-- **Identical** (same machine, inputs, outputs/rates) → say so and recommend
-  skipping; don't add unless they explicitly confirm they want a duplicate.
+- **Identical** (same machine, inputs, outputs/rates) → say it already exists
+  identically and recommend skipping. Only add a second copy if the user
+  explicitly validates that they want the duplicate.
 - **Different** (rates, machine, or items differ — e.g. an alternate recipe) →
-  show the difference and ask whether to replace the existing entry or add the
-  variant under a distinct name.
+  show the diff and ask the user to choose: replace the existing entry, add the
+  variant under a distinct name, or skip.
 
-Only proceed once the user has decided.
+Never add a duplicate-named craft without that explicit user validation. Adding
+silently is the failure mode this guard exists to prevent.
 
 ## Read the recipe first
 
