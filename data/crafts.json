@@ -121,17 +121,21 @@
   },
   {
     "name": "Silica",
-    "machine": "Constructor",
+    "machine": "Assembler",
     "inputs": [
       {
         "resource": "Raw Quartz",
         "rate": 22.5
+      },
+      {
+        "resource": "Limestone",
+        "rate": 37.5
       }
     ],
     "outputs": [
       {
         "resource": "Silica",
-        "rate": 37.5
+        "rate": 52.5
       }
     ]
   },
